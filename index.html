@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CNC Lift" />
+    <title>Router Lift Control</title>
+  </head>
+  <body>
+    <!-- TOP STATUS BAR -->
+    <div class="topbar">
+      <div class="topbar-title">CNC LIFT</div>
+      <div class="z-display">
+        <div class="z-value-row">
+          <span class="z-value" id="zDisplayMM">+000.000</span>
+          <span class="z-value-unit">MM</span>
+        </div>
+        <div class="z-value-row">
+          <span class="z-value" id="zDisplayIN">+00.0000</span>
+          <span class="z-value-unit">IN</span>
+        </div>
+        <div class="z-value-row">
+          <span class="z-value" id="zDisplayFRAC">+0</span>
+          <span class="z-value-unit">FRAC</span>
+        </div>
+      </div>
+      <div class="status-col">
+        <div class="status-pill off" id="statusPill">CONNECTING</div>
+        <button class="clear-alarm-btn" id="clearAlarmBtn">CLEAR</button>
+      </div>
+    </div>
+
+    <div class="message-box" id="messageBox"></div>
+
+    <!-- CONTROL ROW: motor + reset -->
+    <div class="control-row">
+      <button class="motor-toggle motor-on" id="motorBtn">● MOTOR ON</button>
+      <button class="motor-toggle" id="resetBtn">SOFT RESET</button>
+      <button class="motor-toggle" id="hardResetBtn">HARD RESET</button>
+    </div>
+
+    <!-- MAIN BUTTON GRID -->
+    <div class="main" id="mainGrid">
+      <!-- SECTION: JOG -->
+      <div class="section">
+        <div class="section-divider">
+          <hr />
+          <span>JOG</span>
+          <hr />
+        </div>
+        <div class="section-col">
+          <button class="btn btn-jog btn-green" id="jogUpBtn">
+            <span class="icon">▲</span>
+            <span class="label">JOG UP</span>
+          </button>
+          <div class="jog-hint">
+            <div class="jog-hint-label">HOLD</div>
+            <div class="jog-hint-divider"></div>
+            <div class="jog-hint-label">CONT.</div>
+          </div>
+          <button class="btn btn-jog btn-amber" id="jogDownBtn">
+            <span class="icon">▼</span>
+            <span class="label">JOG DN</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SECTION: STEP -->
+      <div class="section">
+        <div class="section-divider">
+          <hr />
+          <span>STEP</span>
+          <hr />
+        </div>
+        <div class="section-col">
+          <button class="btn btn-green" id="stepUpBtn">
+            <span class="icon">↑</span>
+            <span class="label">STEP UP</span>
+          </button>
+          <div class="step-display">
+            <div class="step-row">
+              <span class="step-row-label">MM</span>
+              <div class="step-options" id="stepOptionsMM"></div>
+            </div>
+            <div class="step-row">
+              <span class="step-row-label">IN</span>
+              <div class="step-options" id="stepOptionsIN"></div>
+            </div>
+            <div class="step-row">
+              <span class="step-row-label">FRAC</span>
+              <div class="step-options" id="stepOptionsFRAC"></div>
+            </div>
+          </div>
+          <button class="btn btn-amber" id="stepDownBtn">
+            <span class="icon">↓</span>
+            <span class="label">STEP DN</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: HOME (own row) -->
+    <div class="section home-row">
+      <div class="section-divider">
+        <hr />
+        <span>HOME</span>
+        <hr />
+      </div>
+      <div class="section-row">
+        <button class="btn btn-green" id="homeUpBtn">
+          <span class="icon">⌂↑</span>
+          <span class="label">HOME UP</span>
+        </button>
+        <button class="btn btn-amber" id="homeDownBtn">
+          <span class="icon">⌂↓</span>
+          <span class="label">HOME DN</span>
+        </button>
+        <button class="btn btn-blue" id="probeBtn">
+          <span class="icon">↑</span>
+          <span class="label">PROBE</span>
+        </button>
+        <button class="btn btn-purple" id="zeroBtn">
+          <span class="icon">⦿</span>
+          <span class="label">ZERO</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MEMORY ROW -->
+    <div class="memory-section" id="memorySection">
+      <div class="memory-header">
+        <div class="memory-title">⬡ STORED POSITIONS</div>
+        <button class="save-btn" id="saveBtn">SAVE</button>
+      </div>
+      <div class="memory-slots" id="memorySlots"></div>
+    </div>
+  </body>
+</html>

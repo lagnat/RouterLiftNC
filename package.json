@@ -1,0 +1,27 @@
+{
+  "name": "lift2",
+  "private": true,
+  "scripts": {
+    "build": "webpack --config webpack.config.mjs",
+    "bundle": "webpack --config webpack.config.mjs",
+    "serve": "npm run build && python3 -m http.server 8080 --directory dist",
+    "watch": "webpack --config webpack.config.mjs --watch",
+    "dev": "npm run build && (python3 -m http.server 8080 --directory dist &) && npm run watch",
+    "upload-config": "curl -X DELETE \"http://${LIFT_IP:-lift.local}/flash/config.yaml\"; curl -T config.yaml \"http://${LIFT_IP:-lift.local}/flash/config.yaml\"",
+    "install-app": "npm run build && curl -X DELETE \"http://${LIFT_IP:-lift.local}/flash/index.html.gz\"; curl -T dist/index.html.gz \"http://${LIFT_IP:-lift.local}/flash/index.html.gz\""
+  },
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "compression-webpack-plugin": "^12.0.0",
+    "css-loader": "^7.1.4",
+    "html-inline-script-webpack-plugin": "^3.2.1",
+    "html-webpack-plugin": "^5.6.6",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.105.4",
+    "webpack-cli": "^7.0.2"
+  }
+}
